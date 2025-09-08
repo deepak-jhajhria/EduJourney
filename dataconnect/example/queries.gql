@@ -1,0 +1,34 @@
+mutation AddNewMovieToList($listId: UUID!, $movieId: UUID!, $position: Int!, $note: String) @auth(level: USER) {
+  listItem_insert(data: {
+    listId: $listId,
+    movieId: $movieId,
+    position: $position,
+    note: $note
+  })
+}
+
+query GetPublicLists @auth(level: PUBLIC) {
+  lists(where: {isPublic: {eq: true}}) {
+    id
+    name
+    description
+  }
+}
+
+mutation UpdateReview($id: UUID!, $text: String, $rating: Int) @auth(level: USER) {
+  review_update(
+    id: $id,
+    data: {
+      text: $text,
+      rating: $rating
+    }
+  )
+}
+
+query GetMoviesByGenre($genre: String!) @auth(level: PUBLIC) {
+  movies(where: {genres: {includes: $genre}}) {
+    id
+    title
+    year
+  }
+}
